@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RaiNews – Notizie</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    /* ===== WARNING OVERLAY ===== */
+    #warning {
+      position: fixed;
+      inset: 0;
+      background: rgba(180, 20, 20, 0.92);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    #warning h1 {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    #warning p {
+      font-size: clamp(16px, 3vw, 22px);
+      max-width: 520px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      opacity: 0.95;
+    }
+    #warning button {
+      background: white;
+      color: #b41414;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    #warning button:hover {
+      transform: scale(1.05);
+    }
+    #warning .small {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    /* ===== FAKE SITE ===== */
+    header {
+      background: #c8102e;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .logo span { font-weight: 400; opacity: 0.9; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+
+    .breaking {
+      background: #111;
+      color: #fff;
+      padding: 8px 20px;
+      font-size: 13px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .breaking .tag {
+      background: #c8102e;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+
+    .card {
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #ddd;
+      display: block;
+    }
+    .card-body { padding: 16px; }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .meta {
+      font-size: 12px;
+      color: #888;
+      margin-top: 10px;
+    }
+
+    .side .card { margin-bottom: 14px; }
+    .side h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .side p { font-size: 13px; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 12px;
+      color: #888;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AVVISO IMMEDIATO -->
+  <div id="warning">
+    <h1>⚠️ SITO FALSO</h1>
+    <p>
+      Questo non è il vero RaiNews.<br>
+      È un esempio creato a scopo educativo<br>
+      per mostrare come possono sembrare le fake news.
+    </p>
+    <button onclick="document.getElementById('warning').style.display='none'">
+      Ho capito, continua
+    </button>
+    <div class="small">Non fidarti di siti che sembrano ufficiali ma non lo sono.</div>
+  </div>
+
+  <!-- SITO FINTO -->
+  <header>
+    <div class="logo">Rai<span>News</span></div>
+    <nav>
+      <a href="#">Italia</a>
+      <a href="#">Mondo</a>
+      <a href="#">Economia</a>
+      <a href="#">Sport</a>
+      <a href="#">Cronaca</a>
+    </nav>
+  </header>
+
+  <div class="breaking">
+    <span class="tag">ULTIM'ORA</span>
+    <span>Il governo avrebbe approvato una nuova tassa del 15% sui conti correnti sopra i 5.000€</span>
+  </div>
+
+  <main>
+    <section>
+      <article class="card">
+        <div style="height:220px;background:linear-gradient(135deg,#c8102e22,#1113);display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;">
+          [immagine notizia]
+        </div>
+        <div class="card-body">
+          <h2>Nuova tassa sui conti correnti: cosa cambia da gennaio</h2>
+          <p>
+            Secondo fonti non ufficiali, il governo starebbe per introdurre una tassa del 15% 
+            su tutti i conti superiori a 5.000 euro. La misura sarebbe stata approvata in segreto...
+          </p>
+          <div class="meta">Oggi · 12:40 · Economia</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <h2>Scuola, stop alle lezioni in presenza da lunedì: la circolare</h2>
+          <p>
+            Circola da ieri una presunta circolare del Ministero. Nessuna conferma ufficiale al momento.
+          </p>
+          <div class="meta">Ieri · 18:15 · Cronaca</div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="card-body">
+          <h3>Benzina a 3 euro? Le previsioni</h3>
+          <p>Secondo alcuni siti, i prezzi potrebbero schizzare nei prossimi giorni.</p>
+          <div class="meta">2 ore fa</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Vaccini: nuova obbligatorietà in arrivo?</h3>
+          <p>Una notizia che sta facendo discutere sui social.</p>
+          <div class="meta">5 ore fa</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Bonus 1000 euro a tutti: i dettagli</h3>
+          <p>Diffusa da una pagina Facebook molto seguita.</p>
+          <div class="meta">Ieri</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Questo è un sito dimostrativo creato a scopo educativo.<br>
+    Non è collegato in alcun modo a Rai o a RaiNews.
+  </footer>
+
+</body>
+</html>
