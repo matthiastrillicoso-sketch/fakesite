@@ -3,173 +3,262 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RaiNews – Notizie</title>
+  <title>RaiNews - Notizie in tempo reale</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f5f5;
-      color: #222;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: #f0f0f0;
+      color: #1a1a1a;
+      line-height: 1.5;
     }
 
     /* ===== WARNING OVERLAY ===== */
     #warning {
       position: fixed;
       inset: 0;
-      background: rgba(180, 20, 20, 0.92);
-      z-index: 9999;
+      background: rgba(160, 10, 10, 0.94);
+      z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
       color: white;
       text-align: center;
-      padding: 20px;
-      animation: fadeIn 0.4s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      padding: 24px;
     }
     #warning h1 {
-      font-size: clamp(28px, 6vw, 52px);
+      font-size: clamp(32px, 7vw, 56px);
       font-weight: 900;
+      margin-bottom: 18px;
       letter-spacing: 1px;
-      margin-bottom: 16px;
-      text-transform: uppercase;
     }
     #warning p {
-      font-size: clamp(16px, 3vw, 22px);
-      max-width: 520px;
-      line-height: 1.5;
-      margin-bottom: 28px;
-      opacity: 0.95;
+      font-size: clamp(16px, 3.2vw, 21px);
+      max-width: 540px;
+      line-height: 1.55;
+      margin-bottom: 30px;
     }
     #warning button {
-      background: white;
-      color: #b41414;
+      background: #fff;
+      color: #a00a0a;
       border: none;
-      padding: 14px 32px;
+      padding: 15px 36px;
       font-size: 16px;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
-      transition: transform 0.15s;
-    }
-    #warning button:hover {
-      transform: scale(1.05);
     }
     #warning .small {
-      margin-top: 20px;
+      margin-top: 22px;
       font-size: 13px;
-      opacity: 0.75;
+      opacity: 0.8;
     }
 
-    /* ===== FAKE SITE ===== */
+    /* ===== TOP BAR ===== */
+    .topbar {
+      background: #111;
+      color: #ccc;
+      font-size: 12px;
+      padding: 6px 0;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .topbar a { color: #ccc; text-decoration: none; margin-left: 16px; }
+    .topbar a:hover { color: #fff; }
+
+    /* ===== HEADER ===== */
     header {
       background: #c8102e;
       color: white;
-      padding: 12px 20px;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
     .logo {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.8px;
     }
-    .logo span { font-weight: 400; opacity: 0.9; }
+    .logo span { font-weight: 400; }
+    nav {
+      display: flex;
+      gap: 22px;
+    }
     nav a {
       color: white;
       text-decoration: none;
-      margin-left: 18px;
       font-size: 14px;
-      opacity: 0.9;
+      font-weight: 500;
+      opacity: 0.92;
     }
     nav a:hover { opacity: 1; text-decoration: underline; }
 
+    /* ===== BREAKING ===== */
     .breaking {
-      background: #111;
-      color: #fff;
-      padding: 8px 20px;
-      font-size: 13px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
+      background: #1a1a1a;
+      color: white;
+      padding: 10px 0;
     }
-    .breaking .tag {
+    .breaking-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .tag {
       background: #c8102e;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-weight: 700;
+      color: white;
       font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    main {
-      max-width: 1100px;
-      margin: 24px auto;
+    /* ===== MAIN ===== */
+    .container {
+      max-width: 1200px;
+      margin: 28px auto;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
     }
-    @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
       nav { display: none; }
     }
 
+    /* Hero article */
+    .hero {
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .hero img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-body { padding: 22px 24px 26px; }
+    .hero-cat {
+      color: #c8102e;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 14px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* Other articles */
+    .articles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 600px) {
+      .articles { grid-template-columns: 1fr; }
+    }
     .card {
       background: white;
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
     }
     .card img {
       width: 100%;
-      height: 220px;
+      height: 160px;
       object-fit: cover;
-      background: #ddd;
       display: block;
     }
-    .card-body { padding: 16px; }
-    .card h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
+    .card-body { padding: 14px 16px 18px; }
+    .card h3 {
+      font-size: 16px;
       line-height: 1.3;
-    }
-    .card p {
-      font-size: 14px;
-      color: #555;
-      line-height: 1.5;
-    }
-    .meta {
-      font-size: 12px;
-      color: #888;
-      margin-top: 10px;
-    }
-
-    .side .card { margin-bottom: 14px; }
-    .side h3 {
-      font-size: 15px;
       margin-bottom: 6px;
     }
-    .side p { font-size: 13px; }
+    .card p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* Sidebar */
+    .sidebar-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #c8102e;
+    }
+    .side-item {
+      background: white;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .side-item h4 {
+      font-size: 14px;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .side-item p {
+      font-size: 12px;
+      color: #666;
+    }
+    .side-meta {
+      font-size: 11px;
+      color: #999;
+      margin-top: 6px;
+    }
 
     footer {
-      text-align: center;
-      padding: 30px;
-      font-size: 12px;
+      background: #1a1a1a;
       color: #888;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 12px;
       margin-top: 40px;
     }
+    footer strong { color: #ccc; }
   </style>
 </head>
 <body>
 
-  <!-- AVVISO IMMEDIATO -->
+  <!-- AVVISO -->
   <div id="warning">
     <h1>⚠️ SITO FALSO</h1>
     <p>
@@ -183,78 +272,134 @@
     <div class="small">Non fidarti di siti che sembrano ufficiali ma non lo sono.</div>
   </div>
 
-  <!-- SITO FINTO -->
-  <header>
-    <div class="logo">Rai<span>News</span></div>
-    <nav>
-      <a href="#">Italia</a>
-      <a href="#">Mondo</a>
-      <a href="#">Economia</a>
-      <a href="#">Sport</a>
-      <a href="#">Cronaca</a>
-    </nav>
-  </header>
-
-  <div class="breaking">
-    <span class="tag">ULTIM'ORA</span>
-    <span>Il governo avrebbe approvato una nuova tassa del 15% sui conti correnti sopra i 5.000€</span>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Martedì 15 dicembre 2026</span>
+      <div>
+        <a href="#">Diretta</a>
+        <a href="#">Video</a>
+        <a href="#">TG</a>
+        <a href="#">Meteo</a>
+      </div>
+    </div>
   </div>
 
-  <main>
-    <section>
-      <article class="card">
-        <div style="height:220px;background:linear-gradient(135deg,#c8102e22,#1113);display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;">
-          [immagine notizia]
-        </div>
-        <div class="card-body">
-          <h2>Nuova tassa sui conti correnti: cosa cambia da gennaio</h2>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">Rai<span>News</span></div>
+      <nav>
+        <a href="#">Italia</a>
+        <a href="#">Mondo</a>
+        <a href="#">Economia</a>
+        <a href="#">Sport</a>
+        <a href="#">Cronaca</a>
+        <a href="#">Cultura</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BREAKING -->
+  <div class="breaking">
+    <div class="breaking-inner">
+      <span class="tag">Ultim'ora</span>
+      <span>Il governo avrebbe approvato una nuova tassa del 15% sui conti correnti sopra i 5.000€</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <main>
+      <!-- HERO -->
+      <article class="hero">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=500&fit=crop" alt="Economia">
+        <div class="hero-body">
+          <div class="hero-cat">Economia</div>
+          <h1>Nuova tassa sui conti correnti: cosa cambia da gennaio</h1>
           <p>
             Secondo fonti non ufficiali, il governo starebbe per introdurre una tassa del 15% 
-            su tutti i conti superiori a 5.000 euro. La misura sarebbe stata approvata in segreto...
+            su tutti i conti superiori a 5.000 euro. La misura sarebbe stata approvata in segreto 
+            e nessuno avrebbe ancora comunicato i dettagli ufficiali.
           </p>
-          <div class="meta">Oggi · 12:40 · Economia</div>
+          <div class="meta">Oggi · 12:40 · Redazione Economia</div>
         </div>
       </article>
 
-      <article class="card">
-        <div class="card-body">
-          <h2>Scuola, stop alle lezioni in presenza da lunedì: la circolare</h2>
-          <p>
-            Circola da ieri una presunta circolare del Ministero. Nessuna conferma ufficiale al momento.
-          </p>
-          <div class="meta">Ieri · 18:15 · Cronaca</div>
-        </div>
-      </article>
-    </section>
+      <!-- OTHER ARTICLES -->
+      <div class="articles">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&h=300&fit=crop" alt="Scuola">
+          <div class="card-body">
+            <h3>Scuola, stop alle lezioni in presenza da lunedì</h3>
+            <p>Circola una presunta circolare del Ministero. Nessuna conferma ufficiale.</p>
+            <div class="meta">Ieri · 18:15</div>
+          </div>
+        </article>
 
-    <aside class="side">
-      <div class="card">
-        <div class="card-body">
-          <h3>Benzina a 3 euro? Le previsioni</h3>
-          <p>Secondo alcuni siti, i prezzi potrebbero schizzare nei prossimi giorni.</p>
-          <div class="meta">2 ore fa</div>
-        </div>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&h=300&fit=crop" alt="Benzina">
+          <div class="card-body">
+            <h3>Benzina verso i 3 euro al litro?</h3>
+            <p>Previsioni allarmanti diffuse da diversi siti nelle ultime ore.</p>
+            <div class="meta">2 ore fa</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=500&h=300&fit=crop" alt="Bonus">
+          <div class="card-body">
+            <h3>Bonus 1000 euro a tutti i cittadini</h3>
+            <p>La notizia sta girando molto sui social. Ecco cosa sappiamo.</p>
+            <div class="meta">Ieri · 21:30</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1584036561560-8c5b8c7b0e1f?w=500&h=300&fit=crop" alt="Salute">
+          <div class="card-body">
+            <h3>Vaccini: nuova obbligatorietà in arrivo?</h3>
+            <p>Una bozza non ufficiale sta generando polemiche online.</p>
+            <div class="meta">5 ore fa</div>
+          </div>
+        </article>
       </div>
-      <div class="card">
-        <div class="card-body">
-          <h3>Vaccini: nuova obbligatorietà in arrivo?</h3>
-          <p>Una notizia che sta facendo discutere sui social.</p>
-          <div class="meta">5 ore fa</div>
-        </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="sidebar-title">Le più lette</div>
+
+      <div class="side-item">
+        <h4>Pensioni, possibili tagli dal 2027</h4>
+        <p>Circola un documento non firmato con nuove ipotesi di riforma.</p>
+        <div class="side-meta">3 ore fa</div>
       </div>
-      <div class="card">
-        <div class="card-body">
-          <h3>Bonus 1000 euro a tutti: i dettagli</h3>
-          <p>Diffusa da una pagina Facebook molto seguita.</p>
-          <div class="meta">Ieri</div>
-        </div>
+
+      <div class="side-item">
+        <h4>Smartphone: nuove regole per i minori</h4>
+        <p>Si parla di divieti più severi, ma non ci sono conferme ufficiali.</p>
+        <div class="side-meta">6 ore fa</div>
+      </div>
+
+      <div class="side-item">
+        <h4>Casa: possibile blocco degli affitti</h4>
+        <p>Una proposta sarebbe all’esame, secondo fonti non verificate.</p>
+        <div class="side-meta">Ieri</div>
+      </div>
+
+      <div class="side-item">
+        <h4>Lavoro: stop agli straordinari non pagati</h4>
+        <p>La notizia è stata ripresa da diverse pagine Facebook.</p>
+        <div class="side-meta">Ieri</div>
       </div>
     </aside>
-  </main>
+  </div>
 
   <footer>
-    Questo è un sito dimostrativo creato a scopo educativo.<br>
-    Non è collegato in alcun modo a Rai o a RaiNews.
+    <strong>Sito dimostrativo a scopo educativo</strong><br>
+    Non è collegato in alcun modo a Rai o a RaiNews.<br>
+    Creato per spiegare come riconoscere le fake news.
   </footer>
 
 </body>
